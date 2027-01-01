@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b18" />
+    <meta name="color-scheme" content="dark" />
+    <title>New Year 2027</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="c"></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="loader">
+        <div class="moon-dot"></div>
+        <p id="loader-text">One moment</p>
+      </div>
+      <section id="intro">
+        <p class="eyebrow">New Year 2027</p>
+        <h1 id="her-name"></h1>
+        <button id="start" type="button">Tap to walk with me</button>
+      </section>
+      <button id="mute" type="button" hidden>Mute</button>
+      <div id="year-banner" hidden>
+        <p>Happy New Year</p>
+        <strong>2027</strong>
+      </div>
+      <div id="end" hidden>
+        <button id="note-open" type="button">Read my note</button>
+        <button id="replay" type="button">Replay</button>
+      </div>
+      <div id="note" hidden>
+        <article>
+          <button id="note-close" type="button">Close</button>
+          <h2 id="note-title"></h2>
+          <div id="note-body"></div>
+        </article>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

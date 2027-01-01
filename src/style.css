@@ -1,0 +1,238 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #070b18;
+  color: #f4efe4;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app,
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#c {
+  display: block;
+  touch-action: none;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(4, 6, 16, 0.55) 100%);
+  z-index: 1;
+}
+
+#loader,
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.7s ease;
+}
+
+#loader {
+  background: #070b18;
+  gap: 1.25rem;
+  z-index: 6;
+}
+
+#loader.out,
+#intro.out {
+  opacity: 0;
+}
+
+#loader p,
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.moon-dot {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff, #e7eeff 42%, #8ea0d0 78%);
+  box-shadow: 0 0 36px rgba(214, 224, 255, 0.65);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(0.92); opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-dot { animation: none; }
+}
+
+#intro {
+  padding: 18vh 1.5rem 12vh;
+  justify-content: space-between;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 11, 24, 0.45), transparent 32%, transparent 62%, rgba(7, 11, 24, 0.35));
+}
+
+#intro h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.8rem, 12vw, 6.4rem);
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+button {
+  font: inherit;
+  color: #f4efe4;
+  background: transparent;
+  border: 1px solid rgba(244, 239, 228, 0.55);
+  border-radius: 999px;
+  padding: 0.9rem 1.4rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+button:focus-visible {
+  outline: 2px solid #f4efe4;
+  outline-offset: 3px;
+}
+
+#year-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+#year-banner p {
+  margin: 0;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: clamp(0.85rem, 3vw, 1.15rem);
+}
+
+#year-banner strong {
+  font-weight: 500;
+  font-size: clamp(3.4rem, 14vw, 7rem);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+}
+
+#mute {
+  position: fixed;
+  top: max(0.85rem, env(safe-area-inset-top));
+  right: 0.85rem;
+  z-index: 4;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+#end {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#replay {
+  border: none;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+#note {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.2rem 1rem 6.4rem;
+  pointer-events: none;
+}
+
+#note article {
+  pointer-events: auto;
+  width: min(34rem, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 1.35rem 1.2rem 1.2rem;
+  color: #3a2a1c;
+  background:
+    radial-gradient(ellipse at top, rgba(255, 252, 244, 0.55), transparent 58%),
+    linear-gradient(180deg, #f8f0dc, #e6d2a4);
+  border-radius: 0.35rem 0.8rem 0.45rem 0.7rem;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.38),
+    inset 0 0 48px rgba(120, 82, 32, 0.12);
+}
+
+#note-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  color: #5c4632;
+  border-color: rgba(92, 70, 50, 0.35);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+#note h2 {
+  margin: 0 2.6rem 0.75rem 0;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  font-weight: 500;
+}
+
+#note-body {
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 1.02rem;
+  padding-right: 0.15rem;
+  user-select: text;
+  -webkit-overflow-scrolling: touch;
+}
+
+[hidden] {
+  display: none !important;
+}
