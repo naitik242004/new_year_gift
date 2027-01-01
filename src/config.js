@@ -2,7 +2,7 @@ export const config = {
   herName: "Sanchita",
   // Used only if src/photos is empty. Prefer dropping pictures in src/photos.
   photo: "",
-  music: "music/song.mp3",
+  music: "music/music.mp3",
   // The parchment card. Edit the title and the text below.
   noteTitle: "For you, in 2027",
   noteText: `My wifyy,
